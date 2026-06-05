@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Double Pendulum Lab</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div>
+          <h1>混沌双摆实验台</h1>
+          <p class="subtle">实时观察摆杆运动、末端轨迹与角度时序，对比规则摆动与初值敏感依赖。</p>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar">
+          <section class="box">
+            <div class="box__header">
+              <h2>案例列表</h2>
+              <span id="case-count" class="count"></span>
+            </div>
+            <div id="case-list" class="case-list" aria-label="双摆案例列表"></div>
+          </section>
+
+          <section class="box">
+            <h2>案例说明</h2>
+            <div class="info-grid">
+              <div class="info-row">
+                <span class="label">名称</span>
+                <strong id="stage-title">载入中</strong>
+              </div>
+              <div class="info-row">
+                <span class="label">行为</span>
+                <strong id="case-regime"></strong>
+              </div>
+              <div class="info-row">
+                <span class="label">扰动</span>
+                <strong id="case-perturbation"></strong>
+              </div>
+              <div class="info-row">
+                <span class="label">积分器</span>
+                <strong>RK4</strong>
+              </div>
+            </div>
+            <p id="case-description" class="description"></p>
+          </section>
+        </aside>
+
+        <main class="main-panel">
+          <section class="box controls-box">
+            <div class="controls">
+              <button id="toggle-button" class="button" type="button">暂停</button>
+              <button id="reset-button" class="button" type="button">重置</button>
+              <label class="control-item">
+                <span>速度</span>
+                <input id="speed-slider" type="range" min="0.35" max="2.2" step="0.05" value="1" />
+              </label>
+              <label class="control-item control-item--checkbox">
+                <input id="trail-toggle" type="checkbox" checked />
+                <span>显示轨迹</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="box plot-box">
+            <canvas id="scene" aria-label="双摆实验画布"></canvas>
+          </section>
+
+          <section class="box status-box">
+            <div class="status-grid">
+              <div class="status-item">
+                <span class="label">仿真时间</span>
+                <strong id="sim-time">0.00</strong>
+              </div>
+              <div class="status-item">
+                <span class="label">总能量</span>
+                <strong id="sim-energy">0.0000</strong>
+              </div>
+              <div class="status-item">
+                <span class="label">扰动偏离</span>
+                <strong id="sim-divergence">无</strong>
+              </div>
+            </div>
+            <p id="footer-note" class="footer-note"></p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
