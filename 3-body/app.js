@@ -236,6 +236,7 @@ function cloneVectors(vectors) {
 }
 
 function zeroMomentum(positions, velocities, masses) {
+  // 先把系统平移到质心，再减去总动量，避免三体整体漂移出视野。
   const totalMass = masses.reduce((sum, value) => sum + value, 0);
 
   const center = positions.reduce(
@@ -303,6 +304,7 @@ function createSimulation(caseConfig, isPerturbed = false) {
 }
 
 function computeAccelerations(bodies, softening) {
+  // 这里直接计算两两引力，配合软化长度避免近碰撞时数值发散得过快。
   const accelerations = bodies.map(() => ({ x: 0, y: 0 }));
 
   for (let i = 0; i < bodies.length; i += 1) {
@@ -327,6 +329,7 @@ function computeAccelerations(bodies, softening) {
 }
 
 function stepSimulation(sim, caseConfig) {
+  // 三体实验页采用 Leapfrog 积分器，适合实时演示时兼顾稳定性与速度。
   const softening = caseConfig.softening ?? 0.045;
   const firstAcceleration = computeAccelerations(sim.bodies, softening);
 
@@ -471,6 +474,7 @@ function drawBackground(width, height) {
 }
 
 function drawReferenceRings(scale) {
+  // 背景网格和坐标轴固定不动，让用户能直接比较不同时间的轨迹位置。
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
   const { pixelsPerUnit } = worldToScreen(0, 0, scale);
@@ -567,6 +571,7 @@ function drawScene() {
   drawReferenceRings(scale);
 
   if (state.showTrail) {
+    // 扰动轨迹用虚线幽灵层展示，主轨迹用实线展示，方便观察分叉。
     if (state.ghostSim) {
       state.ghostSim.bodies.forEach((body, index) => {
         drawTrail(body.trail, BODY_GHOST_COLORS[index], scale, true);
@@ -589,6 +594,7 @@ function advanceSimulation(frameDelta) {
   }
 
   const caseConfig = getActiveCase();
+  // 按帧时间做简单归一化，这样浏览器帧率波动时，仿真速度不会跳得太明显。
   const normalized = Math.min(frameDelta / (1000 / 60), 2.4);
   const totalSteps = Math.max(1, Math.round(caseConfig.stepsPerFrame * state.speed * normalized));
 

@@ -34,7 +34,8 @@ const CASES = [
     stepsPerFrame: 2,
     softening: 0.12,
     worldPadding: 3.0,
-    trailLength: 120,
+    // 3600 点在默认速度下大约可见 30 秒，同时覆盖约 36 个仿真时间单位。
+    trailLength: 3600,
   },
   {
     id: "rotating-disk",
@@ -49,7 +50,8 @@ const CASES = [
     stepsPerFrame: 2,
     softening: 0.12,
     worldPadding: 3.4,
-    trailLength: 140,
+    // 3600 点在默认速度下大约可见 30 秒，同时覆盖约 36 个仿真时间单位。
+    trailLength: 3600,
   },
   {
     id: "binary-cluster",
@@ -64,7 +66,8 @@ const CASES = [
     stepsPerFrame: 3,
     softening: 0.11,
     worldPadding: 4.2,
-    trailLength: 140,
+    // 5400 点在默认速度下大约可见 30 秒，同时覆盖约 48.6 个仿真时间单位。
+    trailLength: 5400,
   },
   {
     id: "shell-core",
@@ -79,7 +82,8 @@ const CASES = [
     stepsPerFrame: 3,
     softening: 0.11,
     worldPadding: 4.0,
-    trailLength: 150,
+    // 5400 点在默认速度下大约可见 30 秒，同时覆盖约 48.6 个仿真时间单位。
+    trailLength: 5400,
   },
   {
     id: "chaotic-swarm",
@@ -94,7 +98,8 @@ const CASES = [
     stepsPerFrame: 3,
     softening: 0.12,
     worldPadding: 4.0,
-    trailLength: 160,
+    // 5400 点在默认速度下大约可见 30 秒，同时覆盖约 48.6 个仿真时间单位。
+    trailLength: 5400,
   },
 ];
 
